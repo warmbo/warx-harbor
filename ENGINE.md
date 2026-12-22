@@ -232,6 +232,16 @@ Drone deliveries: any board link whose kind matches /drone/i spawns a `drone` ac
 
 Admin sync: admin index now gets its title via a regex (works after the Example Harbor rename) and loads the editor bundle as `/admin/editor.js?v=<bundle>`, so a new deploy busts the browser cache that was pinning /admin/editor.js to an older build while the public hashed assets were fresh.
 
-of the static archive.
+
+## Test realignment for the generic city; narrow-screen pin clearance (harbor-579e8275ed65d2)
+
+After the generic example city replaced the two branded starters, the Node suite and `tests/qa.mjs` were updated but the remaining browser journeys still encoded the old world. They now follow the shipped atlas:
+
+- `qa.mjs` plan-view actor picking widens the plan once (`#minus`) before clicking every actor, because far port approaches now reach 24 units and a vessel mid-approach can sit below the canvas; picks now cover the fog-fade range instead of skipping ships. Tile fixtures use the example city's bound `archive` tile, and link counts are five (four shipped links plus the added Storage link) and four after unlink.
+- `cities.mjs` expects the single Example Harbor (scope `example.org`) and exercises the presets through the owner UI: a blank subnet city for validation, persistence and describe edits; export/import; then a River valley (`narrows`) local city for layout, undo and `[`/`]` cycling. `viewer.mjs`, `legibility.mjs`, `profiles.mjs`, `tour.mjs` and `tide.mjs` drop the removed Narrows starter, the host-only Traffic tab/packet rows (absent in an example-scope city) and the `warx.org` door host (now `example.org`); `viewer.mjs offline` no longer asserts editor absence because the offline file is the owner edition; `legibility.mjs` accepts the local info strip in place of `.metric` tiles when no host is scoped; the `tide` Outbound wait allows the fog-fade cycle at 2x.
+
+Rendering change: at ≤650 px the heading block now ends 133 px below the pin layer top, so pins with a label bottom above 157 px overlapped its lower line (Example Harbor's `atrium` pin at 320 px). The narrow-screen pin top cutoff in `world.mjs` moved from 157 to 168 px (heading bottom plus the 31 px label and a small gap). No uniforms, draws or triangles change; `tests/legibility.mjs` checks every width 320–1440 with zero collisions (captures: `proof/breakwater/audit/pin-clearance-320.jpg` and `-390.jpg`).
+
+README was refreshed for the generic city: one shipped example, presets and atlas limits, host-only readings, and the Harbor preset gateway addresses (router E08, ingress B08, egress N08).
 
 For a new Linux deployment, the supplied unit expects `pulse.py` and `sites.json` together under `/opt/warx-city/`, owned by the administrator, with an isolated service account managed by systemd. The unit creates `/run/warx-city/`; expose its `pulse.json` as a single read-only file, not the directory. Check that the web user can read the file and that two successive samples advance. Never copy a personal exported board or the entire project tree into a public directory.

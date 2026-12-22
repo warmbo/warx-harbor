@@ -541,7 +541,7 @@ export function start(canvas, ui) {
       const visible =
         x > w / 2 + 4 &&
         x < W - w / 2 - 4 &&
-        y > (W<660?157:(x-w/2<315?160:x+w/2>W-360?94:39)) &&
+        y > (W<660?168:(x-w/2<315?160:x+w/2>W-360?94:39)) &&
         y < H - (W<761?126:78) &&
         p.z >= 0 &&
         p.z < 1 &&

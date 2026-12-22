@@ -60,7 +60,7 @@ try{
    assert.ok(await page.evaluate(()=>harbor.following==='S-03'&&harbor.cam.radius<5.5));
    await page.selectOption('#speed','2');await page.waitForFunction(()=>harbor.actors.find(a=>a.id==='S-03').state==='Berthed',null,{timeout:35000});
    const dock=await page.evaluate(()=>{const a=harbor.actors.find(a=>a.id==='S-03');return Math.hypot(a.route.port.x-a.obj.position.x,a.route.port.y-a.obj.position.z)});assert.ok(dock<1.2);
-   await page.waitForFunction(()=>harbor.actors.find(a=>a.id==='S-03').state==='Outbound',null,{timeout:15000});await page.waitForFunction(()=>document.querySelector('[data-voyage]')?.textContent==='Outbound');
+   await page.waitForFunction(()=>harbor.actors.find(a=>a.id==='S-03').state==='Outbound',null,{timeout:45000});await page.waitForFunction(()=>document.querySelector('[data-voyage]')?.textContent==='Outbound');
    console.log('Observed actual berth then outbound, distance at berth',dock);
   }
   await click('[data-action=berth]');await page.getByRole('tab',{name:'Port calls'}).click();assert.ok(await page.isVisible('aside [data-voyage]'));await click('#close');await click('#home');await click('#world');

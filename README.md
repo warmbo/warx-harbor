@@ -2,7 +2,7 @@
 
 [Live city](https://warx.org/) · [Original terminal](https://warx.org/terminal.html) · [Engine and editing handbook](ENGINE.md)
 
-The city is an interactive model of the warx.org network, not a geographic map. Babylon.js 8.32.0 renders a three-dimensional harbor from the editable board. You can explore without an account. All draft changes stay in your browser.
+The city is an interactive model of a service network, not a geographic map. Babylon.js 8.32.0 renders a three-dimensional harbor from the editable board. The public site ships **Example Harbor**, a generic city on `example.org` with seven placeholder services; the owner's private maps model real sites. You can explore without an account. All draft changes stay in your browser.
 
 ## Start here
 
@@ -11,15 +11,15 @@ The city is an interactive model of the warx.org network, not a geographic map. 
 3. Pick a car or a light moving along an arc. You can pause first, hide the tags, or use **Traffic** to select an object even when it is behind a building. The highlighted object's inspector explains what it represents. Motion has four speeds: 0.25×, 0.5×, 1× and 2×. Pausing the animation does not pause telemetry.
 4. **Owner only:** open [the private editor](https://warx.org/admin/) from the allowed workstation and sign in. Select **Edit tile**, or **Edit city** on the top bar. On a narrow screen the pencil opens the editor, which scrolls independently below the scene. Select the ground cell, not the roof. Use **Plan** and **Tile index** for crowded blocks. Dragging still controls the camera.
 
-## Explore the two cities
+## Cities and themes
 
-Use **Cities** or **[** and **]**. Signal Harbor starts at night and shows the shared host readings. The Narrows starts in daylight on two banks of a river. Its subnet is an example, not a feed. Use **World** to switch either board between Harbor and Meadow without changing assignments. Set a fixed hour, use your device clock, or choose a cycle lasting 1–1,440 minutes. Pause freezes the simulated cycle, not the real clock.
+The shipped atlas holds one generic example city, Example Harbor (`example.org`), whose services are placeholders and whose readings are examples. In the private editor, **Cities → New city** adds maps from the River valley, Harbor or Empty layout (domain or subnet scope) and **Edit details** renames or describes any city; up to 16 cities fit, and the shipped example is permanent. With more than one map, **Cities**, **[** / **]** or the › button switch between them. Neither the scope label nor a preset starts monitoring. Use **World** to switch any board between Harbor and Meadow without changing assignments. Set a fixed hour, use your device clock, or choose a cycle lasting 1–1,440 minutes. Pause freezes the simulated cycle, not the real clock.
 
 **World → Weather** lets you set the scene manually. To follow conditions, enter a five-digit US ZIP and choose **Enable live weather**. Your browser sends the ZIP to Zippopotam.us and the resulting coordinates to Open-Meteo. The choice is saved per city and refreshes roughly every 30 minutes. **Stop following** ends requests; it doesn't clear the field. The offline file doesn't fetch weather. The clock still uses your own device time, not the ZIP's time zone.
 
 Choose **Walk** or inspect a building and choose **Walk here**. Use WASD, Shift to sprint, Space to jump, C or Ctrl to crouch, and move the mouse to look. No held button is needed. The entry gesture requests pointer lock; Esc releases it and returns to the map. If capture is unavailable, mouse movement still works inside the canvas. On touchscreens use the left stick and drag to look. Face a marked door, check the address and press **F** or **Open destination**. Walking past a door never opens it. Use **Exit walk** or Esc to return to the map.
 
-**Traffic** lists the patrol aircraft. Only the signed-in owner on the Harbor map can see the private WAN blocked packet rates and WarTab host summary. The airship and drone are illustrative elsewhere. Brief map cards can be disabled in **World**, independently of the aircraft, background structures, distant land and neighboring city outlines. Choose Eco if the scene runs slowly.
+**Traffic** lists the patrol aircraft. Private WAN blocked packet rates and the WarTab host summary appear only in the signed-in owner's Harbor map (a domain city scoped to `warx.org`); the example city shows no shared readings, and the airship and drone are illustrative. Brief map cards can be disabled in **World**, independently of the aircraft, background structures, distant land and neighboring city outlines. Choose Eco if the scene runs slowly.
 
 **Network → Check history** shows one strip per monitored service, oldest check first. Select a row for the median and 95th percentile of successful response times. Failed and unknown checks are separate. This is a recent sample window, not long-term uptime. Maps without assigned monitors do not borrow another city’s results.
 
@@ -39,7 +39,7 @@ Choose **World → Weather → Heavy rain** or **Violent storm**. Lightning is s
 
 ## Gateway traffic
 
-On a new Signal Harbor board, search **Network** for `router` (C13), `ingress` (B13) or `egress` (D13). The cyan arrow leads into the router; amber leads out. In the signed-in Harbor editor the router shows both directions; each linked bridge shows just its own. The reading is total WAN volume over one complete minute and the average bytes per second for that interval, not the web server traffic in the footer. Missing or stale readings show Unknown. Pulse speed is illustrative. Public and offline editions do not include gateway readings.
+On the Harbor preset board, search **Network** for `router` (E08), `ingress` (B08) or `egress` (N08). The cyan arrow leads into the router; amber leads out. In the signed-in Harbor editor the router shows both directions; each linked bridge shows just its own. The reading is total WAN volume over one complete minute and the average bytes per second for that interval, not the web server traffic in the footer. Missing or stale readings show Unknown. Pulse speed is illustrative. Public and offline editions do not include gateway readings.
 
 Existing drafts keep their layout. To add these features, place a Router exchange and an Ingress or Egress bridge, then choose the bridge → **Edit tile → Links → Gateway router → Save gateway link**. A tile with type `Router` also works. Choose Disconnected to unlink. Multiple bridges do not multiply the measured traffic.
 
@@ -51,7 +51,7 @@ On the starter Harbor board: G04 cargo quay (wooden chest and steel drums), G12 
 
 ## Inspect the scene
 
-**World → Time** lets you compare midday and night. Zoom toward an intersection to see moving aircraft shadows. The patrols visit roads and service tiles, with occasional orbits. Watch rooftop exhaust in Harbor. After dark, streetlights, cars and changing windows light the streets. **World → Scene** contains the performance and visibility controls. Eco updates shadows less often and reduces particles. Use **Traffic → Air** to see the current patrol state.
+**World → Time** lets you compare midday and night. Zoom toward an intersection to see moving aircraft shadows. The airship circles the island on a long oval and sweeps a soft searchlight; the smaller patrol drone follows the tiles. Watch rooftop exhaust in Harbor. After dark, streetlights, cars and changing windows light the streets. **World → Scene** contains the performance and visibility controls. Eco updates shadows less often and reduces particles. Use **Traffic → Air** to see the current patrol state.
 
 ## Build and organize
 
@@ -59,7 +59,7 @@ Use **Cities → Edit details** in the editor for any starter or custom city. Na
 
 In the editor, select **Plan**, open **Builder**, then **Artwork**. Filter by name or category and pick a design. Press Escape to back out without changing the brush. Stamp places a pattern; Line, Rectangle and Zone take two corners or endpoints. Flood follows matching adjacent terrain. Hover shows the affected area, before/after artwork and change count. Named plots are protected by default. Each completed stroke is one undo step. The tile form instead waits for **Apply tile**. Press F2 from an inspected tile to edit it.
 
-**Project library** in the online editor is a searchable snapshot. Select a plot and an entry to place a reference. Its monitor starts at None. Some references have no link; multiple sources can describe the same project. **Cities → New city** creates a domain or subnet board. Up to 16 boards fit in the atlas, including both starter cities. **Export all** includes the assigned URLs, not the weather preferences. Keep exports private.
+**Project library** in the online editor is a searchable snapshot. Select a plot and an entry to place a reference. Its monitor starts at None. Some references have no link; multiple sources can describe the same project. **Cities → New city** creates a domain or subnet board from a preset. Up to 16 boards fit in the atlas, including the shipped example city. **Export all** includes the assigned URLs, not the weather preferences. Keep exports private.
 
 ## Example: add a storage device
 

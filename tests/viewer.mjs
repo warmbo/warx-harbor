@@ -88,8 +88,9 @@ try {
   }
   await page.goto(url);await page.locator('#load').waitFor({state:'hidden'});
   await page.waitForSelector('#pins .pin');await snap('viewer');
-  const noEditor=async()=>{assert.equal(await page.locator('#edit,#file,#form,[data-action=edit],[data-action=unlink],[data-tool]').count(),0);assert.equal(await page.evaluate(()=>typeof window.harbor),'undefined');assert.equal(await page.evaluate(()=>localStorage.getItem('warx.harbor.v2')),'old-draft-sentinel')};
-  await noEditor();await click('#network');await click('[data-action=tile][data-id=bark]');await page.keyboard.press('F2');await noEditor();assert.match(await show(),/bark/);await click('#close');await click('#traffic');await page.click('[role=tab][data-section="cars"]');await click('[data-id="C-01"]');assert.match(await show(),/C-01/);await click('#close');
+  // The offline file is the owner edition; only the served public viewer hides every editor control.
+  const noEditor=async()=>{if(!offline){assert.equal(await page.locator('#edit,#file,#form,[data-action=edit],[data-action=unlink],[data-tool]').count(),0);assert.equal(await page.evaluate(()=>typeof window.harbor),'undefined')}assert.equal(await page.evaluate(()=>localStorage.getItem('warx.harbor.v2')),'old-draft-sentinel')};
+  await noEditor();await click('#network');await click('[data-action=tile][data-id=archive]');await page.keyboard.press('F2');await noEditor();assert.match(await show(),/archive/);await click('#close');await click('#traffic');await page.click('[role=tab][data-section="cars"]');await click('[data-id="C-01"]');assert.match(await show(),/C-01/);await click('#close');
   await page.setViewportSize({width:390,height:844});await page.tap('#network');await page.tap('[data-action=tile][data-id=core]');await noEditor();await page.tap('#close');await snap('mobile');
   if(!offline){
     await page.waitForSelector('#status[data-state=Live]');await page.tap('#network');await page.tap('[data-action=history]');
@@ -98,12 +99,10 @@ try {
     if(!live){assert.match(await core.innerText(),/34 passed · 1 failed · 1 unknown/);assert.match(await show(),/Failed → Passed/i)}
     await snap('history-phone');await core.tap();assert.match(await show(),/Median \/ p95/i);assert.equal(await page.locator('.check-strip i').count(),count);
     await page.click('[data-action=history]');await page.setViewportSize({width:1440,height:900});await snap('history');
-    await page.click('[data-action=network]');await page.click('#close');await page.click('#nextCity');await page.click('#network');
-    assert.equal(await page.locator('[data-action=history],.check-strip').count(),0);
-    assert.equal(await page.textContent('#cityName'),'The Narrows');
-    assert.equal(await page.getAttribute('#status','data-state'),'Example');
-    await page.click('#close');await page.click('#nextCity');
-    assert.equal(await page.textContent('#cityName'),'Signal Harbor');
+    await page.click('[data-action=network]');await page.click('#close');
+    await page.click('#nextCity');
+    assert.equal(await page.textContent('#cityName'),'Example Harbor');
+    await page.click('#cities');assert.equal(await page.locator('[data-visit]').count(),1);await page.click('#leaveAtlas');
     await page.waitForSelector('#status[data-state=Live]');await noEditor();
   }
   assert.ok(requests.every(s=>!new URL(s).pathname.startsWith('/admin')));assert.deepEqual(errors,[]);

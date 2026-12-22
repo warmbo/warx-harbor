@@ -165,6 +165,9 @@ try {
   await click("#top");
   await wait(850);
   await snap("plan");
+  // Far port approaches reach 24 units; widen the plan view so every actor is on canvas.
+  await click("#minus");
+  await wait(900);
   const ids = await page.evaluate(() => harbor.actors.map((a) => a.id));
   for (const id of ids) {
     await page.waitForFunction(
@@ -234,7 +237,7 @@ try {
   assert.equal(expected.turn, 2);
   assert.equal(expected.model, "loft");
   await page.click('[role=tab][data-section="links"]');
-  await page.selectOption("#peer", "bark");
+  await page.selectOption("#peer", "archive");
   await page.fill("#kind", "Storage");
   await click("#link");
   assert.ok(
@@ -274,7 +277,7 @@ try {
   await click("#reset");
   assert.equal((await tileById(testId)).name, "");
   await page.setInputFiles("#file", file);
-  await page.waitForFunction(() => harbor.map.links.length === 3);
+  await page.waitForFunction(() => harbor.map.links.length === 5);
   assert.deepEqual(await page.evaluate(() => harbor.map), exported);
   await page.setInputFiles("#file", {
     name: "bad.json",
@@ -297,7 +300,7 @@ try {
   await click("[data-action=edit]");
   await page.click('[role=tab][data-section="links"]');
   await click("[data-action=unlink]");
-  assert.equal(await page.evaluate(() => harbor.map.links.length), 2);
+  assert.equal(await page.evaluate(() => harbor.map.links.length), 4);
   await page.click('[role=tab][data-section="more"]');
   await click("#reset");
   await click("#close");
@@ -318,7 +321,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await snap("mobile");
   await page.tap("#network");
-  await page.tap("[data-action=tile][data-id=bark]");
+  await page.tap("[data-action=tile][data-id=archive]");
   await page.tap("[data-action=edit]");
   await snap("mobile-editor");
   assert.ok(
@@ -332,7 +335,7 @@ try {
   );
   await form("name", "Touch test");
   await page.tap("#apply");
-  assert.equal((await tileById("bark")).name, "Touch test");
+  assert.equal((await tileById("archive")).name, "Touch test");
   await page.tap("#close");
   await page.tap("#traffic");
   await page.click('[role=tab][data-section="air"]');
