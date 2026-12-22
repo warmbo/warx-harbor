@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults} from '../src/atlas.mjs';import {tile} from '../src/map.mjs';
+import {catalog,place} from '../src/library.mjs';
+const entry={name:'Study',group:'Projects',note:'Site root',url:'https://example.org/'};
+test('private assignments are reversible, explicit and never opt into monitoring',()=>{const board=defaults().cities[0].board;const dest=board.tiles.find(t=>t.model==='water'&&!t.name);const n=place(board,dest.id,entry);assert.equal(tile(n,dest.id).name,entry.name);assert.equal(tile(n,dest.id).url,entry.url);assert.equal(tile(n,dest.id).monitor,'none');assert.equal(tile(n,dest.id).auto,false);assert.notEqual(tile(n,dest.id).model,'water');assert.equal(dest.name,'');assert.deepEqual(n.links,board.links)});
+test('directory input only accepts credential-free targets, never secrets in query parameters',()=>{const doc={version:1,entries:[entry]};assert.equal(catalog(doc).length,1);for(const url of ['data:foo','https://example.org/?a=b','javascript:alert(1)','http://a:b@x.org/'])assert.throws(()=>catalog({...doc,entries:[{...entry,url}]}))});

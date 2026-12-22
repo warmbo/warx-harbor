@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const html=fs.readFileSync('dist/index.html','utf8');
+assert.doesNotMatch(html,/id="(?:edit|file)"|Edit city/,'viewer contains editor controls');
+const client=fs.readFileSync('dist'+html.match(/<script src="([^" ]+)/)[1],'utf8');
+for(const text of ['Save gateway link','wanRouter','wanWindow','wanReadout','harbor.patrol.v1','Add WarTab city','warx.home.favorite','local-wartab-wharf','haBoard','homeDock','Manage dashboards','warx.harbor.atlas.v3','/admin/library.json','/admin/reports.json','Place on ','Protect named plots','Export all','New city','placeDescription','Edit city details','Save & visit','placeName','Replace all drafts','Apply tile','Edit tile','Edit city','Browser draft','warx.harbor.v2','Add connection','Discard unsaved tile changes','City editor','warx.signal-city.v1'])assert.ok(!client.includes(text),text);
+const admin=fs.readFileSync('private/admin/index.html','utf8');
+assert.match(admin,/id="edit"/);assert.match(admin,/src="\/admin\/editor\.js(\?v=harbor-[a-f0-9]{14})?"/);
+const editor=fs.readFileSync('private/admin/editor.js','utf8');assert.ok(editor.includes('Apply tile')&&editor.includes('warx.harbor.v2'));
+console.log('PASS: separate viewer and editor, including draft keys and edit actions');

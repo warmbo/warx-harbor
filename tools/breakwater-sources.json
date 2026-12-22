@@ -1,0 +1,52 @@
+{
+  "license": "CC0-1.0",
+  "terms": "https://polyhaven.com/license",
+  "assets": {
+    "red_brick": {
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/red_brick",
+      "file": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_diff_1k.jpg",
+      "sha256": "6dea3a2b5a3185ff48d299d182c405a9f787129d79677792db6de4afd81c47f6"
+    },
+    "bark_brown_02": {
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/bark_brown_02",
+      "file": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+      "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+    },
+    "rusty_metal_02": {
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/rusty_metal_02",
+      "file": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+      "sha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9"
+    },
+    "concrete_wall_007": {
+      "author": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+      "url": "https://polyhaven.com/a/concrete_wall_007",
+      "file": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_diff_1k.jpg",
+      "sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086"
+    },
+    "rock_face_03": {
+      "author": "Dario Barresi, Rico Cilliers",
+      "url": "https://polyhaven.com/a/rock_face_03",
+      "file": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+      "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+    },
+    "coast_sand_rocks_02": {
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/coast_sand_rocks_02",
+      "file": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_rocks_02/coast_sand_rocks_02_diff_1k.jpg",
+      "sha256": "78eae8ce6209f79417a15ba863fe828f983c22f7e63a9ee3ef504a0062a05ea9"
+    }
+  },
+  "foam": {
+    "license": "CC0-1.0",
+    "terms": "https://ambientcg.com/license",
+    "asset": "Foam002",
+    "author": "ambientCG (Lennart Demes)",
+    "url": "https://ambientcg.com/view?id=Foam002",
+    "file": "https://ambientcg.com/get?file=Foam002_1K-JPG.zip",
+    "sha256_source": "5f45bfa4cce30ca634e486415f3756029cb230e1e57ccb20003641c252c97fd1",
+    "processed": "256px grayscale webp (base64) in src/breakwater.json key foam"
+  }
+}

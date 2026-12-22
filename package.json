@@ -1,0 +1,23 @@
+{
+  "name": "warx-harbor",
+  "version": "2.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "qa": "node tests/qa.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@babylonjs/core": "8.32.0",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  },
+  "private": true
+}

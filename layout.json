@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "a": "t22",
+      "b": "t67",
+      "kind": "Gateway"
+    },
+    {
+      "a": "t67",
+      "b": "t202",
+      "kind": "Gateway"
+    },
+    {
+      "a": "relay",
+      "b": "gardens",
+      "kind": "Drone delivery"
+    },
+    {
+      "a": "studio",
+      "b": "atrium",
+      "kind": "Drone delivery"
+    }
+  ],
+  "plots": [
+    {
+      "x": -6,
+      "y": 0,
+      "model": "ingress",
+      "turn": 1
+    },
+    {
+      "x": -4,
+      "y": -4,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -4,
+      "y": -3,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -4,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -4,
+      "y": -1,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -4,
+      "y": 0,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -4,
+      "y": 1,
+      "model": "bay",
+      "turn": 3
+    },
+    {
+      "x": -4,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -4,
+      "y": 3,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -3,
+      "y": -4,
+      "model": "loft",
+      "bind": "atrium"
+    },
+    {
+      "x": -3,
+      "y": -3,
+      "model": "vault",
+      "turn": 0,
+      "bind": "archive"
+    },
+    {
+      "x": -3,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -3,
+      "y": -1,
+      "model": "hub",
+      "bind": "gardens"
+    },
+    {
+      "x": -3,
+      "y": 0,
+      "model": "router",
+      "turn": 0
+    },
+    {
+      "x": -3,
+      "y": 1,
+      "model": "block6",
+      "turn": 0
+    },
+    {
+      "x": -3,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -3,
+      "y": 3,
+      "model": "home",
+      "turn": 0
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "model": "block6",
+      "turn": 3
+    },
+    {
+      "x": -2,
+      "y": -4,
+      "model": "block0"
+    },
+    {
+      "x": -2,
+      "y": -3,
+      "model": "dome",
+      "bind": "studio"
+    },
+    {
+      "x": -2,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -2,
+      "y": -1,
+      "model": "block5",
+      "turn": 1
+    },
+    {
+      "x": -2,
+      "y": 0,
+      "model": "block7",
+      "turn": 2
+    },
+    {
+      "x": -2,
+      "y": 1,
+      "model": "radio",
+      "bind": "beacon"
+    },
+    {
+      "x": -2,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -2,
+      "y": 3,
+      "model": "pool",
+      "turn": 0
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "model": "shop",
+      "turn": 2
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -1,
+      "y": -4,
+      "model": "port",
+      "turn": 2
+    },
+    {
+      "x": -1,
+      "y": -3,
+      "model": "block3",
+      "turn": 2
+    },
+    {
+      "x": -1,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -1,
+      "y": -1,
+      "model": "plaza",
+      "turn": 0
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "model": "plaza",
+      "turn": 0
+    },
+    {
+      "x": -1,
+      "y": 1,
+      "model": "block8",
+      "turn": 2
+    },
+    {
+      "x": -1,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": -1,
+      "y": 3,
+      "model": "block2",
+      "turn": 0
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "model": "plaza",
+      "turn": 0
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 0,
+      "y": -4,
+      "model": "bloom",
+      "turn": 0
+    },
+    {
+      "x": 0,
+      "y": -3,
+      "model": "block1",
+      "turn": 1
+    },
+    {
+      "x": 0,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 0,
+      "y": -1,
+      "model": "plaza",
+      "turn": 0
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "model": "spire",
+      "bind": "core"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "model": "block1",
+      "turn": 1
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "model": "bloom",
+      "turn": 0
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "model": "woods",
+      "turn": 0
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": -4,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": -3,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": -1,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 2,
+      "y": -4,
+      "model": "fin",
+      "turn": 2
+    },
+    {
+      "x": 2,
+      "y": -3,
+      "model": "block2",
+      "turn": 3
+    },
+    {
+      "x": 2,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 2,
+      "y": -1,
+      "model": "relay",
+      "bind": "relay"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "model": "fin",
+      "turn": 2
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "model": "block8",
+      "turn": 3
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "model": "block0",
+      "turn": 1
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "model": "fin",
+      "turn": 2
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "model": "bay",
+      "turn": 0
+    },
+    {
+      "x": 3,
+      "y": -4,
+      "model": "shop",
+      "turn": 1
+    },
+    {
+      "x": 3,
+      "y": -3,
+      "model": "woods",
+      "turn": 0
+    },
+    {
+      "x": 3,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 3,
+      "y": -1,
+      "model": "block7",
+      "turn": 0
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "model": "block5",
+      "turn": 1
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "model": "block6",
+      "turn": 2
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "model": "block1",
+      "turn": 0
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": -4,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": -3,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": -2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": -1,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "model": "road",
+      "turn": 0
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "model": "bay",
+      "turn": 1
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "model": "egress",
+      "turn": 3
+    }
+  ]
+}

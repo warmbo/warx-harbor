@@ -1,0 +1,7 @@
+node_modules/
+proof/
+private/
+dist/
+release/
+__pycache__/
+*.pyc

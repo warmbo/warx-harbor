@@ -1,0 +1,1 @@
+import {defaults} from "../src/atlas.mjs";import {coast} from "../src/coast.mjs";const b=defaults().cities[0].board;console.log(JSON.stringify(coast(b).edges.map(e=>[e.x,e.y,e.kind])));

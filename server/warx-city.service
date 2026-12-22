@@ -1,0 +1,31 @@
+[Unit]
+Description=warx.org city public aggregates
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+RuntimeDirectory=warx-city
+RuntimeDirectoryMode=0755
+ExecStart=/usr/bin/python3 -IB /opt/warx-city/pulse.py /run/warx-city
+Restart=always
+RestartSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+MemoryMax=80M
+TasksMax=12
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

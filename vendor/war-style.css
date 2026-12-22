@@ -1,0 +1,1161 @@
+/*! war-style v1.0.0 | MIT | offline design tokens + accessible control primitives
+ *  Generated from src/ — edit the sources, then run: node scripts/build.mjs
+ *  No network, no CDN, no npm runtime dependencies. */
+
+/* ---- src/tokens.css ---- */
+/* war-style design tokens — single source of visual truth.
+   Override any --ws-* variable on :root or a subtree; primitives consume them. */
+
+:root {
+  --ws-version: "1.0.0";
+
+  /* surfaces */
+  --ws-bg: #050607;
+  --ws-bg-elevated: #0b0d10;
+  --ws-panel: rgba(20, 23, 28, 0.72);
+  --ws-panel-solid: #111419;
+  --ws-panel-inset: rgba(255, 255, 255, 0.035);
+  --ws-field-bg: rgba(6, 8, 11, 0.62);
+  --ws-field-bg-focus: rgba(6, 10, 14, 0.85);
+  --ws-overlay: rgba(2, 4, 6, 0.68);
+
+  /* lines */
+  --ws-line: rgba(255, 255, 255, 0.09);
+  --ws-line-strong: rgba(255, 255, 255, 0.18);
+  --ws-line-hover: rgba(255, 255, 255, 0.3);
+  --ws-hairline: rgba(255, 255, 255, 0.16);
+
+  /* ink */
+  --ws-text: #f2f6fa;
+  --ws-muted: #9aa5b3;
+  --ws-dim: #7a8592;
+  --ws-placeholder: #5f6b79;
+  --ws-ink-check: #c9d2dd;
+
+  /* palette */
+  --ws-accent: #9DCBFF;
+  --ws-accent-strong: #CFE4FF;
+  --ws-accent-ink: #071a2e;
+  --ws-butter: #F6E7A2;
+  --ws-danger: #ff7373;
+  --ws-danger-ink: #ffdada;
+  --ws-ok: #68e0ae;
+
+  /* glass */
+  --ws-glass-top: rgba(255, 255, 255, 0.075);
+  --ws-glass-mid: rgba(255, 255, 255, 0.025);
+  --ws-glass-bottom: rgba(255, 255, 255, 0.012);
+  --ws-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+  --ws-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.32);
+  --ws-shadow-modal: 0 40px 120px rgba(0, 0, 0, 0.72);
+
+  /* geometry — square corners are a rule, not an accident */
+  --ws-radius: 0;
+  --ws-control-h: 42px;
+  --ws-control-h-sm: 36px;
+  --ws-control-h-xs: 32px;
+  --ws-control-h-block: 50px;
+  --ws-space-1: 4px;
+  --ws-space-2: 8px;
+  --ws-space-3: 12px;
+  --ws-space-4: 16px;
+  --ws-space-5: 22px;
+  --ws-space-6: 28px;
+
+  /* type — local Segoe only; nothing is downloaded */
+  --ws-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ws-font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI Light", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ws-font-light: "Segoe UI Variable Display", "Segoe UI Light", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ws-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --ws-text-sm: 15px;
+  --ws-text-base: 17px;
+  --ws-text-body: 18px;
+  --ws-text-title: 27px;
+  --ws-label-tracking: 0.13em;
+
+  /* motion + focus */
+  --ws-dur: 140ms;
+  --ws-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ws-focus-width: 2px;
+  --ws-focus-offset: 2px;
+  --ws-focus-color: var(--ws-accent);
+
+  color-scheme: dark;
+}
+
+/* ---- src/base.css ---- */
+/* Base surface + type. Everything is opt-in through classes or
+   [data-ws-surface] so a host page is never restyled globally. */
+
+.ws-root {
+  background: var(--ws-bg);
+  color: var(--ws-text);
+  font-family: var(--ws-font);
+  font-size: var(--ws-text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.ws-root *,
+.ws-root *::before,
+.ws-root *::after,
+[data-ws-surface] *,
+[data-ws-surface] *::before,
+[data-ws-surface] *::after {
+  box-sizing: border-box;
+  border-radius: var(--ws-radius);
+}
+
+.ws-root h1,
+.ws-root h2,
+.ws-root h3,
+.ws-root p {
+  margin: 0;
+}
+
+.ws-eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--ws-label-tracking);
+  text-transform: uppercase;
+  color: var(--ws-muted);
+}
+
+.ws-display {
+  font-family: var(--ws-font-light);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  font-size: clamp(38px, 5vw, 64px);
+  background: linear-gradient(180deg, #ffffff, #b9c7d6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ws-title {
+  font-family: var(--ws-font-display);
+  font-weight: 330;
+  font-size: var(--ws-text-title);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ws-muted { color: var(--ws-muted); }
+.ws-dim { color: var(--ws-dim); }
+.ws-mono { font-family: var(--ws-mono); }
+
+[data-ws-surface] {
+  position: relative;
+  background:
+    linear-gradient(180deg, var(--ws-glass-top), var(--ws-glass-mid) 34%, var(--ws-glass-bottom)),
+    var(--ws-panel);
+  border: 1px solid var(--ws-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--ws-shadow-soft);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+}
+
+[data-ws-surface="elevated"] {
+  background:
+    linear-gradient(180deg, var(--ws-glass-top), var(--ws-glass-mid) 34%, var(--ws-glass-bottom)),
+    var(--ws-panel-solid);
+  border-color: var(--ws-hairline);
+  box-shadow: var(--ws-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ws-bokeh {
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(34rem 26rem at 12% 8%, rgba(157, 203, 255, 0.18), transparent 68%),
+    radial-gradient(27rem 22rem at 86% 16%, rgba(246, 231, 162, 0.10), transparent 70%),
+    radial-gradient(38rem 30rem at 72% 94%, rgba(190, 220, 255, 0.085), transparent 70%),
+    radial-gradient(18rem 16rem at 24% 82%, rgba(205, 227, 255, 0.07), transparent 72%);
+  filter: blur(18px) saturate(115%);
+}
+
+.ws-divider {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--ws-line);
+}
+
+/* ---- src/controls.css ---- */
+/* Control primitives: buttons, fields, native select, file input,
+   check/radio/switch, chips, tabs. Square corners, local Segoe, 42px rhythm. */
+
+/* ---------------- buttons ---------------- */
+
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ws-space-2);
+  min-height: var(--ws-control-h);
+  padding: 0 16px;
+  border: 1px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ws-text);
+  font-family: inherit;
+  font-size: var(--ws-text-base);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--ws-dur) var(--ws-ease), border-color var(--ws-dur) var(--ws-ease),
+    color var(--ws-dur) var(--ws-ease), transform var(--ws-dur) var(--ws-ease);
+}
+
+.ws-btn:hover:not(:disabled, [aria-disabled="true"]) {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: var(--ws-line-hover);
+}
+
+.ws-btn:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+}
+
+.ws-btn:disabled,
+.ws-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ws-btn[aria-pressed="true"],
+.ws-btn.is-selected {
+  border-color: var(--ws-accent);
+  background: rgba(157, 203, 255, 0.14);
+  color: var(--ws-accent-strong);
+}
+
+.ws-btn--primary {
+  background: linear-gradient(180deg, #F7FBFF, #C9DFFF 45%, #9DCBFF);
+  border-color: #D8E9FF;
+  color: var(--ws-accent-ink);
+}
+
+.ws-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {
+  background: linear-gradient(180deg, #ffffff, #DCEBFF 45%, #AFD6FF);
+  border-color: #EAF4FF;
+}
+
+.ws-btn--ghost { background: rgba(255, 255, 255, 0.03); }
+
+.ws-btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ws-muted);
+}
+
+.ws-btn--quiet:hover:not(:disabled, [aria-disabled="true"]) {
+  color: var(--ws-text);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: transparent;
+}
+
+.ws-btn--danger {
+  background: rgba(255, 115, 115, 0.14);
+  border-color: rgba(255, 115, 115, 0.55);
+  color: var(--ws-danger-ink);
+}
+
+.ws-btn--danger:hover:not(:disabled, [aria-disabled="true"]) {
+  background: rgba(255, 115, 115, 0.24);
+  border-color: #ff9a9a;
+}
+
+.ws-btn--danger-ghost {
+  color: #ffa8a8;
+  border-color: transparent;
+  background: transparent;
+}
+
+.ws-btn--danger-ghost:hover:not(:disabled, [aria-disabled="true"]) {
+  background: rgba(255, 115, 115, 0.14);
+  border-color: rgba(255, 115, 115, 0.4);
+}
+
+.ws-btn--accent {
+  background: rgba(157, 203, 255, 0.12);
+  border-color: rgba(157, 203, 255, 0.55);
+  color: var(--ws-accent-strong);
+}
+
+.ws-btn--butter {
+  background: rgba(246, 231, 162, 0.12);
+  border-color: rgba(246, 231, 162, 0.55);
+  color: var(--ws-butter);
+}
+
+.ws-btn--sm { min-height: var(--ws-control-h-sm); padding: 0 12px; font-size: 16px; }
+.ws-btn--xs { min-height: var(--ws-control-h-xs); padding: 0 10px; font-size: 15px; letter-spacing: 0.04em; }
+.ws-btn--block { width: 100%; min-height: var(--ws-control-h-block); }
+.ws-btn--icon { padding: 0 var(--ws-space-3); }
+.ws-btn--icon svg { flex: 0 0 auto; }
+
+.ws-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ws-radius);
+  background: transparent;
+  color: var(--ws-muted);
+  cursor: pointer;
+}
+
+.ws-icon-btn:hover:not(:disabled) {
+  color: var(--ws-text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ws-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.ws-icon-btn--danger { color: #d28c8c; }
+.ws-icon-btn--danger:hover:not(:disabled) {
+  color: #ffb4b4;
+  background: rgba(255, 115, 115, 0.12);
+}
+
+.ws-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ws-radius);
+  background: none;
+  color: var(--ws-accent-strong);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ws-link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------- fields ---------------- */
+
+.ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ws-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--ws-label-tracking);
+  text-transform: uppercase;
+  color: var(--ws-dim);
+}
+
+.ws-hint {
+  font-size: var(--ws-text-sm);
+  color: var(--ws-dim);
+  line-height: 1.4;
+}
+
+.ws-input,
+.ws-textarea,
+.ws-select,
+.ws-file {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ws-control-h);
+  padding: 8px 12px;
+  border: 1px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius);
+  background: var(--ws-field-bg);
+  color: var(--ws-text);
+  font-family: inherit;
+  font-size: var(--ws-text-base);
+  transition: border-color var(--ws-dur) var(--ws-ease), background var(--ws-dur) var(--ws-ease),
+    box-shadow var(--ws-dur) var(--ws-ease);
+}
+
+.ws-textarea {
+  min-height: 80px;
+  height: auto;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ws-input:hover:not(:disabled),
+.ws-textarea:hover:not(:disabled),
+.ws-select:hover:not(:disabled) {
+  border-color: var(--ws-line-hover);
+}
+
+.ws-input:focus,
+.ws-textarea:focus,
+.ws-select:focus {
+  border-color: var(--ws-accent);
+  background: var(--ws-field-bg-focus);
+  box-shadow: 0 0 0 1px rgba(157, 203, 255, 0.28);
+  outline: none;
+}
+
+.ws-input:disabled,
+.ws-textarea:disabled,
+.ws-select:disabled,
+.ws-file:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ws-input::placeholder,
+.ws-textarea::placeholder {
+  color: var(--ws-placeholder);
+  opacity: 1;
+}
+
+.ws-input[aria-invalid="true"],
+.ws-textarea[aria-invalid="true"],
+.ws-select[aria-invalid="true"] {
+  border-color: rgba(255, 115, 115, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 115, 115, 0.25);
+}
+
+/* Native select: the closed trigger is fully themed. The open option popup
+   is rendered by the platform; color-scheme + option colors are the
+   supported, testable surface. See docs/SELECTS.md — never claim identical
+   rendering everywhere. */
+.ws-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%239aa5b3' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 12px 8px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.ws-select:focus-visible {
+  outline: var(--ws-focus-width) solid var(--ws-focus-color);
+  outline-offset: var(--ws-focus-offset);
+}
+
+.ws-select:open,
+.ws-select:active {
+  border-color: var(--ws-accent);
+}
+
+.ws-select option {
+  background: var(--ws-bg-elevated);
+  color: var(--ws-text);
+}
+
+.ws-select option:disabled {
+  color: var(--ws-dim);
+}
+
+.ws-select optgroup {
+  background: var(--ws-bg-elevated);
+  color: var(--ws-muted);
+  font-weight: 600;
+}
+
+.ws-select--sm { min-height: var(--ws-control-h-sm); font-size: 16px; padding: 6px 32px 6px 10px; }
+
+/* Native file input: ::file-selector-button is the only reliable cross-engine
+   hook. Keep the native control — it is the accessible, supported path. */
+.ws-file {
+  padding: 6px;
+  cursor: pointer;
+}
+
+.ws-file::file-selector-button {
+  min-height: var(--ws-control-h-sm);
+  margin-right: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ws-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ws-file::file-selector-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--ws-line-hover);
+}
+
+.ws-file:focus-visible::file-selector-button {
+  outline: var(--ws-focus-width) solid var(--ws-focus-color);
+  outline-offset: var(--ws-focus-offset);
+}
+
+.ws-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ws-space-2);
+  min-height: 190px;
+  padding: var(--ws-space-6);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: var(--ws-radius);
+  background:
+    radial-gradient(50% 100% at 50% 0%, rgba(157, 203, 255, 0.07), transparent 75%),
+    rgba(255, 255, 255, 0.015);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color var(--ws-dur) var(--ws-ease), background var(--ws-dur) var(--ws-ease);
+}
+
+.ws-dropzone:hover,
+.ws-dropzone.is-over,
+.ws-dropzone[data-over="true"] {
+  border-color: rgba(157, 203, 255, 0.65);
+  background:
+    radial-gradient(50% 100% at 50% 0%, rgba(157, 203, 255, 0.12), transparent 75%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.ws-dropzone [data-ws-drop-icon] { color: var(--ws-accent); display: inline-flex; }
+.ws-dropzone h3 { margin: 0; font-size: var(--ws-text-base); font-weight: 600; }
+.ws-dropzone p { margin: 0; font-size: 16px; color: var(--ws-dim); max-width: 54ch; }
+
+/* ---------------- check / radio / switch ---------------- */
+
+.ws-check {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: var(--ws-text-base);
+  color: var(--ws-ink-check);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.ws-check input[type="checkbox"],
+.ws-check input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--ws-accent);
+  flex: 0 0 auto;
+}
+
+.ws-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--ws-text-base);
+  color: var(--ws-text);
+  cursor: pointer;
+}
+
+.ws-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ws-switch-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex: 0 0 auto;
+  border: 1px solid var(--ws-line-strong);
+  background: rgba(255, 255, 255, 0.06);
+  transition: background var(--ws-dur) var(--ws-ease), border-color var(--ws-dur) var(--ws-ease);
+}
+
+.ws-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: var(--ws-muted);
+  transition: transform var(--ws-dur) var(--ws-ease), background var(--ws-dur) var(--ws-ease);
+}
+
+.ws-switch input:checked + .ws-switch-track {
+  background: rgba(157, 203, 255, 0.22);
+  border-color: var(--ws-accent);
+}
+
+.ws-switch input:checked + .ws-switch-track::after {
+  transform: translateX(20px);
+  background: var(--ws-accent);
+}
+
+.ws-switch input:focus-visible + .ws-switch-track {
+  outline: var(--ws-focus-width) solid var(--ws-focus-color);
+  outline-offset: var(--ws-focus-offset);
+}
+
+.ws-switch input:disabled + .ws-switch-track { opacity: 0.45; }
+
+/* ---------------- chips / tabs / nav ---------------- */
+
+.ws-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border: 1px solid var(--ws-line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ws-muted);
+  font-size: var(--ws-text-sm);
+  letter-spacing: 0.03em;
+}
+
+.ws-chip--accent { border-color: rgba(157, 203, 255, 0.4); color: var(--ws-accent-strong); }
+.ws-chip--butter { border-color: rgba(246, 231, 162, 0.4); color: var(--ws-butter); }
+.ws-chip--danger { border-color: rgba(255, 115, 115, 0.4); color: #ffb4b4; }
+
+.ws-tabs {
+  display: inline-flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--ws-line);
+}
+
+.ws-tab {
+  min-height: var(--ws-control-h-sm);
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ws-muted);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ws-tab:hover { color: var(--ws-text); }
+
+.ws-tab[aria-selected="true"],
+.ws-tab[aria-current="page"] {
+  color: var(--ws-text);
+  border-bottom-color: var(--ws-accent);
+  background: linear-gradient(180deg, transparent 55%, rgba(157, 203, 255, 0.12));
+}
+
+.ws-tablist { display: flex; gap: 2px; }
+
+/* ---- src/menu.css ---- */
+/* Dropdown menus — the fully styled, accessible alternative to native
+   <select> popups for cases where the host needs a custom surface.
+
+   Two modes, same keyboard model:
+     <div class="ws-menu" data-ws-menu>            …listbox (choose a value)
+     <div class="ws-menu" data-ws-menu="menu">     …menu (run an action)
+
+   The JS (dist/war-style.js) positions the popup with fixed coordinates so it
+   escapes scroll containers and works inside dialogs; CSS alone never clips. */
+
+.ws-menu {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+}
+
+.ws-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--ws-control-h);
+  padding: 8px 12px;
+  border: 1px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius);
+  background: var(--ws-field-bg);
+  color: var(--ws-text);
+  font: inherit;
+  font-size: var(--ws-text-base);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--ws-dur) var(--ws-ease), background var(--ws-dur) var(--ws-ease);
+}
+
+.ws-menu-trigger:hover { border-color: var(--ws-line-hover); }
+
+.ws-menu-trigger[aria-expanded="true"] {
+  border-color: var(--ws-accent);
+  background: var(--ws-field-bg-focus);
+  box-shadow: 0 0 0 1px rgba(157, 203, 255, 0.28);
+}
+
+.ws-menu-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-menu-value[data-placeholder="true"] { color: var(--ws-placeholder); }
+
+.ws-menu-chevron {
+  flex: 0 0 auto;
+  color: var(--ws-muted);
+  transition: transform var(--ws-dur) var(--ws-ease);
+}
+
+.ws-menu-trigger[aria-expanded="true"] .ws-menu-chevron { transform: rotate(180deg); }
+
+.ws-menu-list {
+  position: fixed;
+  z-index: 1200;
+  min-width: 180px;
+  max-height: 320px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--ws-hairline);
+  border-radius: var(--ws-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 30%),
+    var(--ws-panel-solid);
+  box-shadow: var(--ws-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--ws-text);
+}
+
+.ws-menu-list[hidden] { display: none; }
+
+.ws-menu-list [role="option"],
+.ws-menu-list [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  color: var(--ws-text);
+  font-size: 16px;
+  line-height: 1.35;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.ws-menu-list [role="option"]:hover,
+.ws-menu-list [role="menuitem"]:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ws-menu-list [role="option"].is-active,
+.ws-menu-list [role="menuitem"].is-active {
+  background: rgba(157, 203, 255, 0.14);
+  border-color: rgba(157, 203, 255, 0.35);
+}
+
+.ws-menu-list [role="option"][aria-selected="true"] {
+  color: var(--ws-accent-strong);
+  font-weight: 600;
+}
+
+.ws-menu-list [role="option"][aria-selected="true"]::after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--ws-accent);
+}
+
+.ws-menu-list [role="option"][aria-disabled="true"],
+.ws-menu-list [role="menuitem"][aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ws-menu-list [role="separator"] {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--ws-line);
+}
+
+.ws-menu-group-label {
+  padding: 8px 10px 4px;
+  color: var(--ws-dim);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: var(--ws-label-tracking);
+  text-transform: uppercase;
+}
+
+.ws-menu-list.is-above { transform: translateY(-100%); }
+
+/* ---- src/dialog.css ---- */
+/* Modal dialog primitive on the native <dialog> element.
+   Native focus containment, Escape and top-layer are kept. JS only adds
+   invoker focus return + close hooks. */
+
+.ws-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ws-hairline);
+  border-radius: var(--ws-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.018) 22%),
+    rgba(14, 17, 21, 0.96);
+  color: var(--ws-text);
+  box-shadow: var(--ws-shadow-modal), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ws-dialog[open] {
+  display: flex;
+  animation: ws-dialog-in 160ms var(--ws-ease);
+}
+
+.ws-dialog--sm { width: min(520px, calc(100vw - 32px)); }
+.ws-dialog--lg { width: min(960px, calc(100vw - 32px)); }
+
+.ws-dialog::backdrop {
+  background: var(--ws-overlay);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+@keyframes ws-dialog-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.995); }
+  to { opacity: 1; transform: none; }
+}
+
+.ws-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--ws-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent);
+}
+
+.ws-dialog-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ws-dialog-close {
+  flex: 0 0 auto;
+  margin: -3px -4px 0 0;
+}
+
+.ws-dialog-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-3);
+  min-height: 0;
+}
+
+.ws-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 15px 22px;
+  border-top: 1px solid var(--ws-line);
+  background: rgba(0, 0, 0, 0.18);
+  flex-wrap: wrap;
+}
+
+.ws-dialog-foot .ws-btn { min-width: 84px; }
+
+.ws-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-4);
+}
+
+.ws-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 16px;
+}
+
+.ws-field--wide { grid-column: 1 / -1; }
+
+@media (max-width: 720px) {
+  .ws-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .ws-dialog { width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
+  .ws-dialog-head, .ws-dialog-body { padding-left: 16px; padding-right: 16px; }
+  .ws-dialog-foot { padding: 12px 16px; }
+}
+
+.ws-sheet {
+  width: min(680px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border: 0;
+  border-left: 1px solid var(--ws-hairline);
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 16%),
+    rgba(12, 15, 19, 0.98);
+  box-shadow: -30px 0 100px rgba(0, 0, 0, 0.6);
+}
+
+.ws-sheet[open] {
+  display: block;
+  animation: ws-sheet-in 200ms var(--ws-ease);
+}
+
+.ws-sheet::backdrop {
+  background: rgba(2, 4, 6, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.ws-sheet-body {
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ws-space-4);
+}
+
+@keyframes ws-sheet-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (max-width: 720px) {
+  .ws-sheet { width: 100vw; border-left: 0; }
+  .ws-sheet-body { padding: 16px; }
+}
+
+/* Read-only summary block: definition list plus one primary Edit action.
+   Reusable in a detail pane, a sheet or a card. */
+.ws-summary {
+  display: grid;
+  grid-template-columns: minmax(88px, max-content) minmax(0, 1fr);
+  gap: 8px 14px;
+  margin: 0;
+}
+
+.ws-summary dt {
+  color: var(--ws-dim);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ws-summary dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--ws-text);
+  font-size: var(--ws-text-base);
+  overflow-wrap: anywhere;
+}
+
+.ws-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ws-space-2);
+  flex-wrap: wrap;
+  padding-top: var(--ws-space-1);
+}
+
+.ws-form-error {
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 115, 115, 0.5);
+  background: rgba(255, 115, 115, 0.1);
+  color: #ffc7c7;
+  font-size: 16px;
+}
+
+/* ---- src/a11y.css ---- */
+/* Accessibility layer: focus, hidden text, reduced motion, forced colors,
+   increased contrast. Kept last so it can correct everything above. */
+
+.ws-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.ws-skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 1300;
+  padding: 10px 16px;
+  background: var(--ws-accent);
+  color: var(--ws-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--ws-dur) var(--ws-ease);
+}
+
+.ws-skip-link:focus { top: 12px; }
+
+.ws-root :focus-visible,
+[data-ws-surface] :focus-visible {
+  outline: var(--ws-focus-width) solid var(--ws-focus-color);
+  outline-offset: var(--ws-focus-offset);
+}
+
+/* Fields draw their own focus ring; avoid a double ring. */
+.ws-input:focus-visible,
+.ws-textarea:focus-visible {
+  outline: var(--ws-focus-width) solid var(--ws-focus-color);
+  outline-offset: var(--ws-focus-offset);
+}
+
+.ws-btn:focus-visible,
+.ws-icon-btn:focus-visible,
+.ws-link-btn:focus-visible,
+.ws-tab:focus-visible,
+.ws-menu-trigger:focus-visible {
+  outline: var(--ws-focus-width) solid var(--ws-focus-color);
+  outline-offset: var(--ws-focus-offset);
+}
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-root *,
+  .ws-root *::before,
+  .ws-root *::after,
+  [data-ws-surface] *,
+  [data-ws-surface] *::before,
+  [data-ws-surface] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ws-line: rgba(255, 255, 255, 0.2);
+    --ws-line-strong: rgba(255, 255, 255, 0.38);
+    --ws-muted: #bcc6d2;
+    --ws-dim: #9aa5b2;
+    --ws-focus-width: 3px;
+  }
+}
+
+/* Windows High Contrast / forced colors: system palette only.
+   Backgrounds are dropped so Canvas/CanvasText always wins; state is carried
+   by borders and the Highlight system color rather than custom rgba fills. */
+@media (forced-colors: active) {
+  /* !important is deliberate: :hover/:active author rules outrank a plain
+     class selector, and the system palette must win in this mode. */
+  .ws-btn,
+  .ws-icon-btn,
+  .ws-link-btn,
+  .ws-input,
+  .ws-textarea,
+  .ws-select,
+  .ws-file,
+  .ws-menu-trigger,
+  .ws-tab,
+  .ws-chip,
+  .ws-dialog,
+  .ws-menu-list {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border-color: CanvasText !important;
+    forced-color-adjust: none;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .ws-btn--primary {
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
+  }
+
+  .ws-btn:disabled,
+  .ws-btn[aria-disabled="true"],
+  .ws-input:disabled,
+  .ws-select:disabled {
+    color: GrayText !important;
+    border-color: GrayText !important;
+  }
+
+  .ws-btn[aria-pressed="true"],
+  .ws-btn.is-selected,
+  .ws-tab[aria-selected="true"],
+  .ws-tab[aria-current="page"] {
+    border-color: Highlight !important;
+    color: Highlight !important;
+  }
+
+  .ws-select option,
+  .ws-select optgroup {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .ws-menu-list [role="option"].is-active,
+  .ws-menu-list [role="menuitem"].is-active {
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
+  }
+
+  .ws-menu-list [role="option"][aria-selected="true"] {
+    color: Highlight;
+  }
+
+  .ws-dialog::backdrop { background: Canvas; opacity: 0.6; }
+
+  .ws-switch-track { border-color: CanvasText; background: Canvas; }
+  .ws-switch-track::after { background: CanvasText; }
+  .ws-switch input:checked + .ws-switch-track { border-color: Highlight; }
+  .ws-switch input:checked + .ws-switch-track::after { background: Highlight; }
+
+  .ws-root :focus-visible,
+  [data-ws-surface] :focus-visible,
+  .ws-btn:focus-visible,
+  .ws-select:focus-visible,
+  .ws-menu-trigger:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}

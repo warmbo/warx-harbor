@@ -1,0 +1,139 @@
+{
+  "water": {
+    "name": "Water",
+    "shape": "sea",
+    "height": 0
+  },
+  "road": {
+    "name": "Street",
+    "shape": "road",
+    "height": 0
+  },
+  "plaza": {
+    "name": "Quayside",
+    "shape": "flat",
+    "height": 0
+  },
+  "spire": {
+    "name": "Central spire",
+    "shape": "spire",
+    "height": 2.52
+  },
+  "radio": {
+    "name": "Broadcast mast",
+    "shape": "mast",
+    "height": 1.65
+  },
+  "hub": {
+    "name": "East exchange",
+    "shape": "steps",
+    "height": 1.15
+  },
+  "dome": {
+    "name": "Radar station",
+    "shape": "dome",
+    "height": 0.78
+  },
+  "loft": {
+    "name": "Twin offices",
+    "shape": "twins",
+    "height": 1.4
+  },
+  "vault": {
+    "name": "Tank farm",
+    "shape": "tank",
+    "height": 0.45
+  },
+  "relay": {
+    "name": "Signal uplink",
+    "shape": "dish",
+    "height": 0.62
+  },
+  "fin": {
+    "name": "Glass high-rise",
+    "shape": "tower",
+    "height": 1.76
+  },
+  "woods": {
+    "name": "Cypress court",
+    "shape": "park",
+    "height": 0.28
+  },
+  "bloom": {
+    "name": "Winter grove",
+    "shape": "park",
+    "height": 0.32
+  },
+  "pool": {
+    "name": "Cooling works",
+    "shape": "plant",
+    "height": 0.4
+  },
+  "shop": {
+    "name": "Freight shed",
+    "shape": "depot",
+    "height": 0.31
+  },
+  "block0": {
+    "name": "Block 1",
+    "shape": "office",
+    "height": 0.68
+  },
+  "block1": {
+    "name": "Block 2",
+    "shape": "steps",
+    "height": 1.05
+  },
+  "block2": {
+    "name": "Block 3",
+    "shape": "office",
+    "height": 0.54
+  },
+  "block3": {
+    "name": "Block 4",
+    "shape": "depot",
+    "height": 0.42
+  },
+  "block4": {
+    "name": "Block 5",
+    "shape": "plant",
+    "height": 0.36
+  },
+  "block5": {
+    "name": "Block 6",
+    "shape": "twins",
+    "height": 0.5
+  },
+  "block6": {
+    "name": "Block 7",
+    "shape": "tower",
+    "height": 0.94
+  },
+  "block7": {
+    "name": "Block 8",
+    "shape": "twins",
+    "height": 0.9
+  },
+  "field": { "name": "Field", "shape": "park", "height": 0.1 },
+  "bush": { "name": "Bushes", "shape": "park", "height": 0.18 },
+  "fort": { "name": "Fort", "shape": "park", "height": 0.56 },
+  "orchard": { "name": "Orchard", "shape": "park", "height": 0.48 },
+  "cottage": { "name": "Cottage", "shape": "park", "height": 0.48 },
+  "mill": { "name": "Mill", "shape": "park", "height": 0.59 },
+  "pond": { "name": "Pond", "shape": "park", "height": 0.08 },
+  "trail": { "name": "Trail", "shape": "road", "height": 0 },
+  "pine": { "name": "Pines", "shape": "park", "height": 0.48 },
+  "meadow": { "name": "Meadow", "shape": "park", "height": 0.38 },
+  "barn": { "name": "Barn", "shape": "park", "height": 0.53 },
+  "port": { "name": "Cargo port", "shape": "quay", "height": 0.7 },
+  "bay": { "name": "Marina bay", "shape": "quay", "height": 0.6 },
+  "home": { "name": "Home", "shape": "house", "height": 0.74 },
+  "router": { "name": "Router exchange", "shape": "router", "height": 0.6 },
+  "ingress": { "name": "Ingress bridge", "shape": "ingress", "height": 0.43 },
+  "egress": { "name": "Egress bridge", "shape": "egress", "height": 0.43 },
+  "block8": {
+    "name": "Block 9",
+    "shape": "steps",
+    "height": 1.22
+  }
+}

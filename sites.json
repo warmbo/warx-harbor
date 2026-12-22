@@ -1,0 +1,30 @@
+{
+  "core": [
+    "example.org",
+    "Central tower"
+  ],
+  "beacon": [
+    "beacon.example.org",
+    "Broadcast tower"
+  ],
+  "studio": [
+    "studio.example.org",
+    "Observatory"
+  ],
+  "archive": [
+    "archive.example.org",
+    "Data vault"
+  ],
+  "atrium": [
+    "atrium.example.org",
+    "Twin towers"
+  ],
+  "gardens": [
+    "gardens.example.org",
+    "Sky gardens"
+  ],
+  "relay": [
+    "relay.example.org",
+    "Satellite relay"
+  ]
+}
